@@ -29,6 +29,7 @@ public:
     Vec2& operator*=(double coefficient);
     Vec2& operator/=(double coefficient);
     bool operator==(const Vec2& vec) const;
+    bool operator!=(const Vec2 & vec) const;
     bool operator<=(const Vec2& vec) const;
     bool operator>=(const Vec2& vec) const;
     bool operator<(const Vec2& vec) const;

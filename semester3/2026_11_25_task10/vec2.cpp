@@ -1,3 +1,4 @@
+#pragma once
 #include "vec2.hpp"
 #include <cmath>
 
@@ -129,6 +130,11 @@ Vec2& Vec2::operator/=(double coefficient) {
 
 bool Vec2::operator==(const Vec2& vec) const {
     return double_equal(x, vec.x) && double_equal(y, vec.y);
+}
+
+
+bool Vec2::operator!=(const Vec2& vec) const {
+    return !(double_equal(x, vec.x) && double_equal(y, vec.y));
 }
 
 

@@ -1,3 +1,4 @@
+#pragma once
 #include "heap.hpp"
 
 
@@ -9,7 +10,7 @@ Heap<Key, Value>::Heap(int capacity) {
     } else {
         this->capacity = capacity;
     }
-    this->pairs = new Pair<Key, Value>[capacity];
+    this->pairs = new Pair<Key, Value>[this->capacity];
 }
 
 
@@ -42,7 +43,7 @@ bool Heap<Key, Value>::is_empty() const {
 template <class Key, class Value>
 void Heap<Key, Value>::expand() {
     Pair<Key, Value>* new_pairs = new Pair<Key, Value>[capacity * 2];
-    for (int i = 0; i < capacity; i++) {
+    for (int i = 0; i < size; i++) {
         new_pairs[i] = pairs[i];
     }
     delete[] pairs;
@@ -94,13 +95,19 @@ int Heap<Key, Value>::find_value(Value value) {
     while (i < size && pairs[i].get_value() != value) {
         i++;
     }
-    return i;
+    if (i < size) {
+        return i;
+    }
+    return -1;
 }
 
 
 template <class Key, class Value>
 void Heap<Key, Value>::change(Value old_value, Value new_value) {
     int index = find_value(old_value);
+    if (index == -1) {
+        return;
+    }
     pairs[index] = new_value;
     if (new_value < old_value) {
         sift_up(index);
