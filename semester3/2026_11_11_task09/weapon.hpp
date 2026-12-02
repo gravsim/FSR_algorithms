@@ -1,40 +1,48 @@
-#include <iostream>
+#pragma once
 
 
 class Weapon {
-protected:
-    virtual void reload_protected() = 0;
 public:
     virtual ~Weapon() = default;
-    void shoot();
-    void reload();
+    void equip();
+    void unequip();
 };
 
 
-class AK_47: public Weapon {
+class AK_47: public virtual Weapon {
 protected:
     int ammo;
     int max_ammo;
 public:
     AK_47(int ammo, int max_ammo);
     ~AK_47() override = default;
+    void shoot();
+    void reload();
     int get_ammo() const;
-    void reload_protected() override;
 };
 
 
-class AK_47_grenade: public AK_47 {
+class Grenade_launcher: public virtual Weapon {
 protected:
     int grenade_ammo;
     int grenade_max_ammo;
+public:
+    Grenade_launcher(
+        int grenade_ammo,
+        int grenade_max_ammo);
+    ~Grenade_launcher() override = default;
+    void launch_grenade();
+    void reload_grenade();
+};
+
+
+class AK_47_grenade: public AK_47, public Grenade_launcher {
 public:
     AK_47_grenade(int ammo,
         int max_ammo,
         int grenade_ammo,
         int grenade_max_ammo);
     ~AK_47_grenade() override = default;
-    void launch_grenade();
-    void reload_grenade_launcher();
 };
 
 
@@ -50,9 +58,9 @@ public:
     int get_max_battery() const;
 
     bool is_dragged() const;
-    void drag_in();
-    void drop();
-    void reload_protected() override;
+    virtual void drag_in();
+    virtual void drop();
+    void reload();
 };
 
 
@@ -61,6 +69,6 @@ public:
     Charged_gravity_gun(int battery, int max_battery);
     explicit Charged_gravity_gun(Gravity_gun& gravity_gun);
     ~Charged_gravity_gun() override = default;
-    void drag_in();
-    void drop();
+    void drag_in() override;
+    void drop() override;
 };

@@ -1,29 +1,18 @@
+#pragma once
 #include <iostream>
 #include "weapon.hpp"
 
 
+void Weapon::equip() {
+    std::cout << "Weapon equipped!\n";
+}
 
-void Weapon::shoot() {
-    std::cout << "Shot!\n";
+void Weapon::unequip() {
+    std::cout << "Weapon unequipped!\n";
 }
 
 
-void Weapon::reload() {
-    std::cout << "Weapon reloaded.\n";
-    reload_protected();
-}
-
-
-AK_47::AK_47(int ammo, int max_ammo) {
-    this->ammo = ammo;
-    this->max_ammo = max_ammo;
-}
-
-
-void AK_47::reload_protected() {
-    ammo = max_ammo;
-}
-
+AK_47::AK_47(int ammo, int max_ammo): ammo(ammo), max_ammo(max_ammo) {}
 
 
 int AK_47::get_ammo() const {
@@ -32,16 +21,26 @@ int AK_47::get_ammo() const {
 }
 
 
-AK_47_grenade::AK_47_grenade(int ammo,
-        int max_ammo,
-        int grenade_launcher_ammo,
-        int grenade_launcher_max_ammo): AK_47(ammo, max_ammo)  {
-            this->grenade_ammo = grenade_launcher_ammo;
-            this->grenade_max_ammo = grenade_launcher_max_ammo;
+void AK_47::shoot() {
+    if (ammo > 0) {
+        ammo -= 1;
+        std::cout << "Shot!!!\n";
+    } else {
+        std::cout << "No ammo!\n";
+    }
+}
+
+void AK_47::reload() {
+    ammo = max_ammo;
 }
 
 
-void AK_47_grenade::launch_grenade() {
+Grenade_launcher::Grenade_launcher(int grenade_ammo, int grenade_max_ammo):
+    grenade_ammo(grenade_ammo),
+    grenade_max_ammo(grenade_max_ammo) {}
+
+
+void Grenade_launcher::launch_grenade() {
     if (grenade_ammo > 0) {
         grenade_ammo -= 1;
         std::cout << "BOOM!!!\n";
@@ -50,17 +49,27 @@ void AK_47_grenade::launch_grenade() {
     }
 }
 
-void AK_47_grenade::reload_grenade_launcher() {
-    grenade_max_ammo = max_ammo;
-    std::cout << "Grenade launcher reloaded.\n";
+
+void Grenade_launcher::reload_grenade() {
+    grenade_ammo = grenade_max_ammo;
 }
 
 
-Gravity_gun::Gravity_gun(int battery, int max_battery) {
-    this->battery = battery;
-    this->max_battery = max_battery;
-    dragged = false;
-}
+AK_47_grenade::AK_47_grenade(int ammo,
+        int max_ammo,
+        int grenade_launcher_ammo,
+        int grenade_launcher_max_ammo):
+            AK_47(ammo, max_ammo),
+            Grenade_launcher(grenade_launcher_ammo, grenade_launcher_max_ammo)
+{}
+
+
+
+Gravity_gun::Gravity_gun(int battery, int max_battery):
+    battery(battery),
+    max_battery(max_battery),
+    dragged(false)
+{}
 
 
 int Gravity_gun::get_battery() const {
@@ -74,7 +83,7 @@ int Gravity_gun::get_max_battery() const {
 }
 
 
-void Gravity_gun::reload_protected() {
+void Gravity_gun::reload() {
     battery = max_battery;
 }
 
@@ -105,8 +114,7 @@ Charged_gravity_gun::Charged_gravity_gun(int battery, int max_battery): Gravity_
 
 
 Charged_gravity_gun::Charged_gravity_gun(Gravity_gun &gravity_gun):
-    Gravity_gun(4 * gravity_gun.get_max_battery(), 4 * gravity_gun.get_max_battery()) {
-}
+    Gravity_gun(4 * gravity_gun.get_max_battery(), 4 * gravity_gun.get_max_battery()) {}
 
 
 void Charged_gravity_gun::drag_in() {
