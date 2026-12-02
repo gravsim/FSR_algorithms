@@ -2,10 +2,12 @@
 
 
 class Weapon {
+protected:
+    virtual void reload_protected() = 0;
 public:
     virtual ~Weapon() = default;
-    virtual void shoot() = 0;
-    virtual void reload() = 0;
+    void shoot();
+    void reload();
 };
 
 
@@ -16,8 +18,8 @@ protected:
 public:
     AK_47(int ammo, int max_ammo);
     ~AK_47() override = default;
-    void reload() override;
-    void shoot() override;
+    int get_ammo() const;
+    void reload_protected() override;
 };
 
 
@@ -46,12 +48,11 @@ public:
     ~Gravity_gun() override = default;
     int get_battery() const;
     int get_max_battery() const;
-    void shoot() override;
 
     bool is_dragged() const;
-    virtual void drag_in();
-    virtual void drop();
-    void reload() override;
+    void drag_in();
+    void drop();
+    void reload_protected() override;
 };
 
 
@@ -60,6 +61,6 @@ public:
     Charged_gravity_gun(int battery, int max_battery);
     explicit Charged_gravity_gun(Gravity_gun& gravity_gun);
     ~Charged_gravity_gun() override = default;
-    void drag_in() override;
-    void drop() override;
+    void drag_in();
+    void drop();
 };
