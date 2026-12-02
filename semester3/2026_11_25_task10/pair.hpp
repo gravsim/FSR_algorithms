@@ -10,6 +10,7 @@ public:
     Pair() = default;
     Pair(Key key, Value value);
     Key get_key() const {return key;}
+    void set_value(Value value);
     Value get_value() const {return value;}
     bool operator<(const Pair& pair) const;
     Pair& operator=(const Pair& pair) = default;

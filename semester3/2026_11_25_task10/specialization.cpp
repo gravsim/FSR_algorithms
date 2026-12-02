@@ -117,8 +117,8 @@ Vec2 Heap<Vec2, Vec2>::pop_minimum() {
         std::cout << "Heap is empty! ";
         return Vec2();
     }
-    Vec2 Vec2 = pairs[0];
+    Vec2 vec = pairs[0];
     pairs[0] = pairs[--size];
     sift_down(0);
-    return Vec2;
+    return vec;
 }

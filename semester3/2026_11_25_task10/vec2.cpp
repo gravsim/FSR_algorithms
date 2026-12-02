@@ -156,7 +156,7 @@ bool Vec2::operator>=(const Vec2& vec) const {
     if (!double_equal(y, vec.y)) {
         return y >= vec.y;
     }
-    return false;
+    return true;
 }
 
 
@@ -167,7 +167,7 @@ bool Vec2::operator<(const Vec2& vec) const {
     if (!double_equal(y, vec.y)) {
         return y < vec.y;
     }
-    return false;
+    return true;
 }
 
 
