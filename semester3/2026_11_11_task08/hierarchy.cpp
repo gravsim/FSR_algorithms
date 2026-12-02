@@ -2,25 +2,33 @@
 #include "hierarchy.hpp"
 
 
+
+void Weapon::shoot() {
+    std::cout << "Shot!\n";
+}
+
+
+void Weapon::reload() {
+    std::cout << "Weapon reloaded.\n";
+    reload_protected();
+}
+
+
 AK_47::AK_47(int ammo, int max_ammo) {
     this->ammo = ammo;
     this->max_ammo = max_ammo;
 }
 
 
-void AK_47::reload() {
+void AK_47::reload_protected() {
     ammo = max_ammo;
-    std::cout << "Weapon reloaded.\n";
 }
 
 
-void AK_47::shoot() {
-    if (ammo > 0) {
-        ammo -= 1;
-        std::cout << "Shot!\n";
-    } else {
-        std::cout << "No ammo!\n";
-    }
+
+int AK_47::get_ammo() const {
+    std::cout << "AK_47 ammo: ";
+    return ammo;
 }
 
 
@@ -56,6 +64,7 @@ Gravity_gun::Gravity_gun(int battery, int max_battery) {
 
 
 int Gravity_gun::get_battery() const {
+    std::cout << "gravity_gun battery: ";
     return battery;
 }
 
@@ -65,19 +74,8 @@ int Gravity_gun::get_max_battery() const {
 }
 
 
-void Gravity_gun::reload() {
+void Gravity_gun::reload_protected() {
     battery = max_battery;
-    std::cout << "Weapon reloaded.\n";
-}
-
-
-void Gravity_gun::shoot() {
-    if (battery > 0) {
-        battery -= 1;
-        std::cout << "Shot!\n";
-    } else {
-        std::cout << "No ammo!\n";
-    }
 }
 
 
