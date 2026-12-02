@@ -26,3 +26,16 @@ void Soldier::say_death_words() {
 Tank::Tank(double speed, int armor, int max_armor, int grenade_ammo, int grenade_max_ammo):
     Armored_car(speed, armor, max_armor),
     Grenade_launcher(grenade_ammo, grenade_max_ammo) {}
+
+
+Damage_counter::Damage_counter(): full_damage(0) {}
+
+
+double Damage_counter::operator()(Weapon** array, int length) {
+    full_damage = 0;
+    for (int i = 0; i < length; i++) {
+        full_damage += array[i]->get_damage();
+        std::cout << "aboba ";
+    }
+    return full_damage;
+}

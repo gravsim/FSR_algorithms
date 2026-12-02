@@ -1,6 +1,6 @@
 #pragma once
 #include "transport.hpp"
-
+#include <iostream>
 
 Transport::Transport() {
     speed = 0;
@@ -28,6 +28,12 @@ Armored_car::Armored_car(double speed, int armor, int max_armor): Transport(spee
     this->max_armor = max_armor;
 }
 
+
+int Armored_car::get_armor() const {
+    return armor;
+}
+
+
 void Armored_car::repair() {
     armor = max_armor;
 }
@@ -37,5 +43,6 @@ void Armored_car::take_damage(int damage) {
         armor -= damage;
     } else {
         armor = 0;
+        std::cout << "Transport destroyed.\n";
     }
 }

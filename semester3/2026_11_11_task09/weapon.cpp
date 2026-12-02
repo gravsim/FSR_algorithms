@@ -35,6 +35,11 @@ void AK_47::reload() {
 }
 
 
+double AK_47::get_damage() {
+    return ammo * 10;
+}
+
+
 Grenade_launcher::Grenade_launcher(int grenade_ammo, int grenade_max_ammo):
     grenade_ammo(grenade_ammo),
     grenade_max_ammo(grenade_max_ammo) {}
@@ -55,6 +60,11 @@ void Grenade_launcher::reload_grenade() {
 }
 
 
+double Grenade_launcher::get_damage() {
+    return grenade_ammo * 100;
+}
+
+
 AK_47_grenade::AK_47_grenade(int ammo,
         int max_ammo,
         int grenade_launcher_ammo,
@@ -63,6 +73,10 @@ AK_47_grenade::AK_47_grenade(int ammo,
             Grenade_launcher(grenade_launcher_ammo, grenade_launcher_max_ammo)
 {}
 
+
+double AK_47_grenade::get_damage() {
+    return ammo * 10 + grenade_ammo * 100;
+}
 
 
 Gravity_gun::Gravity_gun(int battery, int max_battery):
@@ -106,6 +120,11 @@ void Gravity_gun::drop() {
     } else {
         std::cout << "No object.\n";
     }
+}
+
+
+double Gravity_gun::get_damage() {
+    return dragged ? 1000 : 0;
 }
 
 

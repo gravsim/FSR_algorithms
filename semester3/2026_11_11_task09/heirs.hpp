@@ -25,3 +25,12 @@ public:
         int grenade_max_ammo
         );
 };
+
+class Damage_counter {
+protected:
+    double full_damage;
+public:
+    Damage_counter();
+    ~Damage_counter() = default;
+    double operator()(Weapon** array, int length);
+};

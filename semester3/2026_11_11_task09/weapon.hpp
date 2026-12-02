@@ -6,6 +6,7 @@ public:
     virtual ~Weapon() = default;
     void equip();
     void unequip();
+    virtual double get_damage() = 0;
 };
 
 
@@ -19,6 +20,7 @@ public:
     void shoot();
     void reload();
     int get_ammo() const;
+    double get_damage() override;
 };
 
 
@@ -33,6 +35,7 @@ public:
     ~Grenade_launcher() override = default;
     void launch_grenade();
     void reload_grenade();
+    double get_damage() override;
 };
 
 
@@ -43,6 +46,7 @@ public:
         int grenade_ammo,
         int grenade_max_ammo);
     ~AK_47_grenade() override = default;
+    double get_damage() override;
 };
 
 
@@ -61,6 +65,7 @@ public:
     virtual void drag_in();
     virtual void drop();
     void reload();
+    double get_damage() override;
 };
 
 
