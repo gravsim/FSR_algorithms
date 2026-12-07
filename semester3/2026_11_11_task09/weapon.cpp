@@ -3,16 +3,25 @@
 #include "weapon.hpp"
 
 
+Weapon::Weapon(double new_damage): damage0(new_damage) {}
+
+
+double Weapon::get_damage0() {
+    return damage0;
+}
+
+
 void Weapon::equip() {
     std::cout << "Weapon equipped!\n";
 }
+
 
 void Weapon::unequip() {
     std::cout << "Weapon unequipped!\n";
 }
 
 
-AK_47::AK_47(int ammo, int max_ammo): ammo(ammo), max_ammo(max_ammo) {}
+AK_47::AK_47(double damage, int ammo, int max_ammo): Weapon(damage), ammo(ammo), max_ammo(max_ammo) {}
 
 
 int AK_47::get_ammo() const {
@@ -40,7 +49,7 @@ double AK_47::get_damage() {
 }
 
 
-Grenade_launcher::Grenade_launcher(int grenade_ammo, int grenade_max_ammo):
+Grenade_launcher::Grenade_launcher(double damage, int grenade_ammo, int grenade_max_ammo): Weapon(damage),
     grenade_ammo(grenade_ammo),
     grenade_max_ammo(grenade_max_ammo) {}
 
@@ -65,25 +74,25 @@ double Grenade_launcher::get_damage() {
 }
 
 
-AK_47_grenade::AK_47_grenade(int ammo,
+AK_47_grenade::AK_47_grenade(double damage,
+        int ammo,
         int max_ammo,
         int grenade_launcher_ammo,
         int grenade_launcher_max_ammo):
-            AK_47(ammo, max_ammo),
-            Grenade_launcher(grenade_launcher_ammo, grenade_launcher_max_ammo)
-{}
+            Weapon(damage),
+            AK_47(damage, ammo, max_ammo),
+            Grenade_launcher(damage, grenade_launcher_ammo, grenade_launcher_max_ammo) {}
 
 
 double AK_47_grenade::get_damage() {
-    return ammo * 10 + grenade_ammo * 100;
+    return (ammo * 10 + grenade_ammo * 100);
 }
 
 
-Gravity_gun::Gravity_gun(int battery, int max_battery):
+Gravity_gun::Gravity_gun(double damage, int battery, int max_battery): Weapon(damage),
     battery(battery),
     max_battery(max_battery),
-    dragged(false)
-{}
+    dragged(false) {}
 
 
 int Gravity_gun::get_battery() const {
@@ -128,12 +137,12 @@ double Gravity_gun::get_damage() {
 }
 
 
-Charged_gravity_gun::Charged_gravity_gun(int battery, int max_battery): Gravity_gun(battery, max_battery)  {
+Charged_gravity_gun::Charged_gravity_gun(double damage, int battery, int max_battery): Gravity_gun(damage, battery, max_battery)  {
 }
 
 
 Charged_gravity_gun::Charged_gravity_gun(Gravity_gun &gravity_gun):
-    Gravity_gun(4 * gravity_gun.get_max_battery(), 4 * gravity_gun.get_max_battery()) {}
+    Gravity_gun(gravity_gun.get_damage0(), 4 * gravity_gun.get_max_battery(), 4 * gravity_gun.get_max_battery()) {}
 
 
 void Charged_gravity_gun::drag_in() {

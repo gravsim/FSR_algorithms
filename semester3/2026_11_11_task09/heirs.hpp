@@ -4,27 +4,32 @@
 #include "transport.cpp"
 
 
-class Soldier: public Human, public AK_47 {
+class Soldier: public Human, private AK_47 {
 public:
-    Soldier(int hp,
+    Soldier(double damage,
+        int hp,
         int max_hp,
         int ammo,
         int max_ammo
         );
     void talk() override;
     void say_death_words() override;
+    void shoot_ak_47();
+    void reload_ak_47();
 };
 
 
 class Tank: public Armored_car, public Grenade_launcher {
 public:
-    Tank(double speed,
+    Tank(double damage,
+        double speed,
         int armor,
         int max_armor,
         int grenade_ammo,
         int grenade_max_ammo
         );
 };
+
 
 class Damage_counter {
 protected:

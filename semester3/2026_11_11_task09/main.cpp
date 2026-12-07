@@ -6,10 +6,15 @@
 
 
 int main() {
-    AK_47* ak_47 = new AK_47(15, 120);
-    AK_47_grenade* ak_47_grenade = new AK_47_grenade(10, 100, 1, 2);
-    Gravity_gun* gravity_gun = new Gravity_gun(1, 100);
-    Gravity_gun* charged_gravity_gun = new Charged_gravity_gun(1, 100);
+    AK_47* ak_47 = new AK_47(0.5, 15, 120);
+    AK_47_grenade* ak_47_grenade = new AK_47_grenade(22.5, 10, 100, 1, 2);
+    Gravity_gun* gravity_gun = new Gravity_gun(0.5, 1, 100);
+    Gravity_gun* charged_gravity_gun = new Charged_gravity_gun(0.5, 1, 100);
+
+
+    std::cout << "ak_47_grenade ak damage: " << ak_47_grenade->get_ak_damage() << "\n";
+    std::cout << "ak_47_grenade grenade damage: " << ak_47_grenade->get_grenade_damage() << "\n";
+    std::cout << (ak_47_grenade->get_grenade_damage() == ak_47_grenade->get_ak_damage()) << "\n";
 
     ak_47->equip();
     ak_47_grenade->equip();
@@ -50,7 +55,7 @@ int main() {
 
     std::cout << "\n";
 
-    Tank* tank = new Tank(5, 10, 10, 1, 100);
+    Tank* tank = new Tank(15.9, 5, 10, 10, 1, 100);
     std::cout << "Tank speed: " << tank->get_speed() << "\n";
     tank->launch_grenade();
 
@@ -62,10 +67,11 @@ int main() {
 
     std::cout << "\n";
 
-    Soldier* soldier = new Soldier(80, 100, 15, 30);
+    Soldier* soldier = new Soldier(2.5, 80, 100, 15, 30);
     soldier->talk();
     soldier->die();
-    soldier->shoot();
+    soldier->shoot_ak_47();
+    soldier->reload_ak_47();
 
     std::cout << "\n";
 
@@ -82,12 +88,14 @@ int main() {
     gravity_gun->drag_in();
     charged_gravity_gun->drag_in();
 
-    Weapon** weapons = new Weapon*[4];
+    int N = 5;
+    Weapon** weapons = new Weapon*[N];
     weapons[0] = ak_47;
     weapons[1] = ak_47_grenade;
     weapons[2] = gravity_gun;
     weapons[3] = charged_gravity_gun;
+    weapons[4] = static_cast<Weapon*>(tank);
     Damage_counter counter = Damage_counter();
-    std::cout << "Full damage: " << counter(weapons, 4);
+    std::cout << "Full damage: " << counter(weapons, N);
     return 0;
 }
