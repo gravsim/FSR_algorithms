@@ -109,11 +109,6 @@ void Heap<Key, Value>::change(Value old_value, Value new_value) {
         return;
     }
     pairs[index].set_value(new_value);
-    if (new_value < old_value) {
-        sift_up(index);
-    } else {
-        sift_down(index);
-    }
 }
 
 
