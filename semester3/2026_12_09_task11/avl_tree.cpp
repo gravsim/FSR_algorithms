@@ -1,131 +1,149 @@
 #pragma once
-#include "set.hpp"
+#include "avl_tree.hpp"
+
 
 
 template <class Key, class Value>
-Heap<Key, Value>::Heap(int capacity) {
-    this->size = 0;
-    if (capacity < 1) {
-        this->capacity = 1;
+AVL_tree<Key, Value>::AVL_tree() {
+    this->root = nullptr;
+}
+
+
+template <class Key, class Value>
+void AVL_tree<Key, Value>::delete_(Node<Key, Value>* node) {
+    delete_(node->left);
+    delete_(node->right);
+    delete node;
+}
+
+
+template <class Key, class Value>
+AVL_tree<Key, Value>::~AVL_tree() {
+    delete_(root);
+}
+
+
+template <class Key, class Value>
+Node<Key, Value>* AVL_tree<Key, Value>::left_rotate(Node<Key, Value>* a) {
+    Node<Key, Value>* b = a->right;
+    Node<Key, Value>* c = b->left;
+
+    b->left = a;
+    a->right = c;
+
+    a->update_height();
+    b->update_height();
+    return b;
+}
+
+
+template <class Key, class Value>
+Node<Key, Value>* AVL_tree<Key, Value>::right_rotate(Node<Key, Value>* a) {
+    Node<Key, Value>* b = a->left;
+    Node<Key, Value>* c = b->right;
+
+    b->right = a;
+    a->left = c;
+
+    a->update_height();
+    b->update_height();
+    return b;
+}
+
+
+template <class Key, class Value>
+Node<Key, Value>* AVL_tree<Key, Value>::insert(Node<Key, Value>* node, Key key, Value value) {
+    if (node == nullptr) {
+        return new Node<Key, Value>(key, value);
+    }
+    if (key < node->key) {
+        node->left = insert(node->left, key, value);
+    } else if (key > node->key) {
+        node->right = insert(node->right, key, value);
     } else {
-        this->capacity = capacity;
+        return node;
     }
-    this->pairs = new Pair<Key, Value>[this->capacity];
-}
+    node->update_height();
 
-
-template <class Key, class Value>
-Heap<Key, Value>::~Heap() {
-    delete[] pairs;
-}
-
-
-template <class Key, class Value>
-void Heap<Key, Value>::swap(int index1, int index2) {
-    Pair<Key, Value> tmp = pairs[index1];
-    pairs[index1] = pairs[index2];
-    pairs[index2] = tmp;
-}
-
-
-template <class Key, class Value>
-bool Heap<Key, Value>::is_full() const {
-    return size == capacity;
-}
-
-
-template <class Key, class Value>
-bool Heap<Key, Value>::is_empty() const {
-    return size == 0;
-}
-
-
-template <class Key, class Value>
-void Heap<Key, Value>::expand() {
-    Pair<Key, Value>* new_pairs = new Pair<Key, Value>[capacity * 2];
-    for (int i = 0; i < size; i++) {
-        new_pairs[i] = pairs[i];
+    if (node->get_balance() > 1 && key < node->left->key) {
+        return right_rotate(node);
     }
-    delete[] pairs;
-    capacity *= 2;
-    pairs = new_pairs;
+    if (node->get_balance() < -1 && key > node->right->key) {
+        return left_rotate(node);
+    }
+    if (node->get_balance() > 1 && key > node->left->key) {
+        node->left = left_rotate(node->left);
+        return right_rotate(node);
+    }
+    if (node->get_balance() < -1 && key > node->right->key) {
+        node->right = left_rotate(node->right);
+        return left_rotate(node);
+    }
+    return node;
 }
 
 
-template <class Key, class Value>
-void Heap<Key, Value>::sift_up(int index) {
-    while (index > 0 && pairs[index].get_key() < pairs[(index - 1) / 2].get_key()) {
-        swap(index, (index - 1) / 2);
-        index = (index - 1) / 2;
+template<class Key, class Value>
+void AVL_tree<Key, Value>::print() {
+    std::cout << "(" << root->key << "," << root->value << ") ";
+    print(root->left);
+    print(root->right);
+}
+
+template<class Key, class Value>
+Node<Key, Value>* find_min(Node<Key, Value>* node) {
+    if (!node) {
+        return nullptr;
     }
+    while (node->left) {
+        node = node->left;
+    }
+    return node;
 }
 
 
-template <class Key, class Value>
-void Heap<Key, Value>::sift_down(int index) {
-    int max_index = index;
-    if (2 * index + 1 < size && pairs[2 * index + 1].get_key() < pairs[index].get_key()) {
-        max_index = 2 * index + 1;
+template<class Key, class Value>
+Node<Key, Value>* delete_node(Node<Key, Value>* root, Key key) {
+    if (root == nullptr) {
+        return nullptr;
     }
-    if (2 * index + 2 < size && pairs[2 * index + 2].get_key() < pairs[max_index].get_key()) {
-        max_index = 2 * index + 2;
+    if (root->key > key) {
+        root->left = delete_node(root->left, key);
+    } else if (key > root->value) {
+        root->right = delete_node(root->right, key);
+    } else {
+        if (root->right == nullptr && root->left == nullptr) {
+            delete root;
+            return nullptr;
+        }
+        if (root->right == nullptr) {
+            Node<Key, Value>* tmp = root->left;
+            delete root;
+            return tmp;
+        }
+        if (root->left == nullptr) {
+            Node<Key, Value>* tmp = root->right;
+            delete root;
+            return tmp;
+        }
+        Node<Key, Value>* minimum = find_min(root->right);
+        root->value = minimum->value;
+        root->right = delete_node(root->right, minimum->value);
     }
-    if (max_index != index) {
-        swap(index, max_index);
-        sift_down(max_index);
+    root->update_height();
+    if (root->get_balance() > 1 && root->left->get_balance() >= 0) {
+        return right_rotate(root);
     }
-}
-
-
-template <class Key, class Value>
-void Heap<Key, Value>::push(Key key, Value value) {
-    if (is_full()) {
-        expand();
+    if (root->get_balance() < -1 && root->right->get_balance() <= 0) {
+        return left_rotate(root);
     }
-    Pair<Key, Value> pair = Pair<Key, Value>(key, value);
-    pairs[size] = pair;
-    sift_up(size);
-    size++;
-}
-
-
-template <class Key, class Value>
-int Heap<Key, Value>::find_value(Value value) {
-    int i = 0;
-    while (i < size && pairs[i].get_value() != value) {
-        i++;
+    if (root->get_balance() > 1 && root->left->get_balance() > 0) {
+        root->left = left_rotate(root->left);
+        return right_rotate(root);
     }
-    if (i < size) {
-        return i;
+    if (root->get_balance() < -1 && root->right->get_balance() < 0) {
+        root->right = left_rotate(root->right);
+        return left_rotate(root);
     }
-    return -1;
-}
-
-
-template <class Key, class Value>
-void Heap<Key, Value>::change(Value old_value, Value new_value) {
-    int index = find_value(old_value);
-    if (index == -1) {
-        return;
-    }
-    pairs[index].set_value(new_value);
-}
-
-
-template <class Key, class Value>
-Value Heap<Key, Value>::get_minimum() {
-    return pairs[0].get_value();
-}
-
-
-template <class Key, class Value>
-Value Heap<Key, Value>::pop_minimum() {
-    if (is_empty()) {
-        std::cout << "Heap is empty! ";
-        return -1;
-    }
-    Value value = pairs[0].get_value();
-    pairs[0] = pairs[--size];
-    sift_down(0);
-    return value;
+    return root;
 }
