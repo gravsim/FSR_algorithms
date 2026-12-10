@@ -3,30 +3,33 @@
 
 
 
-template <class Key, class Value>
-AVL_tree<Key, Value>::AVL_tree() {
-    this->root = nullptr;
+template <class Key>
+AVL_tree<Key>::AVL_tree() {
+    this->_root = nullptr;
 }
 
 
-template <class Key, class Value>
-void AVL_tree<Key, Value>::delete_(Node<Key, Value>* node) {
-    delete_(node->left);
-    delete_(node->right);
+template <class Key>
+void AVL_tree<Key>::_delete(Node<Key>* node) {
+    if (node == nullptr) {
+        return;
+    }
+    _delete(node->left);
+    _delete(node->right);
     delete node;
 }
 
 
-template <class Key, class Value>
-AVL_tree<Key, Value>::~AVL_tree() {
-    delete_(root);
+template <class Key>
+AVL_tree<Key>::~AVL_tree() {
+    _delete(_root);
 }
 
 
-template <class Key, class Value>
-Node<Key, Value>* AVL_tree<Key, Value>::left_rotate(Node<Key, Value>* a) {
-    Node<Key, Value>* b = a->right;
-    Node<Key, Value>* c = b->left;
+template <class Key>
+Node<Key>* AVL_tree<Key>::left_rotate(Node<Key>* a) {
+    Node<Key>* b = a->right;
+    Node<Key>* c = b->left;
 
     b->left = a;
     a->right = c;
@@ -37,10 +40,10 @@ Node<Key, Value>* AVL_tree<Key, Value>::left_rotate(Node<Key, Value>* a) {
 }
 
 
-template <class Key, class Value>
-Node<Key, Value>* AVL_tree<Key, Value>::right_rotate(Node<Key, Value>* a) {
-    Node<Key, Value>* b = a->left;
-    Node<Key, Value>* c = b->right;
+template <class Key>
+Node<Key>* AVL_tree<Key>::right_rotate(Node<Key>* a) {
+    Node<Key>* b = a->left;
+    Node<Key>* c = b->right;
 
     b->right = a;
     a->left = c;
@@ -51,15 +54,15 @@ Node<Key, Value>* AVL_tree<Key, Value>::right_rotate(Node<Key, Value>* a) {
 }
 
 
-template <class Key, class Value>
-Node<Key, Value>* AVL_tree<Key, Value>::insert(Node<Key, Value>* node, Key key, Value value) {
+template <class Key>
+Node<Key>* AVL_tree<Key>::_insert(Node<Key>* node, Key key) {
     if (node == nullptr) {
-        return new Node<Key, Value>(key, value);
+        return new Node<Key>(key);
     }
     if (key < node->key) {
-        node->left = insert(node->left, key, value);
+        node->left = _insert(node->left, key);
     } else if (key > node->key) {
-        node->right = insert(node->right, key, value);
+        node->right = _insert(node->right, key);
     } else {
         return node;
     }
@@ -83,15 +86,31 @@ Node<Key, Value>* AVL_tree<Key, Value>::insert(Node<Key, Value>* node, Key key, 
 }
 
 
-template<class Key, class Value>
-void AVL_tree<Key, Value>::print() {
-    std::cout << "(" << root->key << "," << root->value << ") ";
-    print(root->left);
-    print(root->right);
+template <class Key>
+void AVL_tree<Key>::insert(Key key) {
+    _root = _insert(_root, key);
 }
 
-template<class Key, class Value>
-Node<Key, Value>* find_min(Node<Key, Value>* node) {
+
+template<class Key>
+void AVL_tree<Key>::_print(Node<Key>* root) {
+    if (root == nullptr) {
+        return;
+    }
+    std::cout << root->key << " ";
+    _print(root->left);
+    _print(root->right);
+}
+
+
+template<class Key>
+void AVL_tree<Key>::print() {
+    _print(_root);
+}
+
+
+template<class Key>
+Node<Key>* AVL_tree<Key>::_find_min(Node<Key>* node) {
     if (!node) {
         return nullptr;
     }
@@ -102,33 +121,33 @@ Node<Key, Value>* find_min(Node<Key, Value>* node) {
 }
 
 
-template<class Key, class Value>
-Node<Key, Value>* delete_node(Node<Key, Value>* root, Key key) {
+template<class Key>
+Node<Key>* AVL_tree<Key>::_delete_node(Node<Key>* root, Key key) {
     if (root == nullptr) {
         return nullptr;
     }
     if (root->key > key) {
-        root->left = delete_node(root->left, key);
-    } else if (key > root->value) {
-        root->right = delete_node(root->right, key);
+        root->left = _delete_node(root->left, key);
+    } else if (key > root->key) {
+        root->right = _delete_node(root->right, key);
     } else {
         if (root->right == nullptr && root->left == nullptr) {
             delete root;
             return nullptr;
         }
         if (root->right == nullptr) {
-            Node<Key, Value>* tmp = root->left;
+            Node<Key>* tmp = root->left;
             delete root;
             return tmp;
         }
         if (root->left == nullptr) {
-            Node<Key, Value>* tmp = root->right;
+            Node<Key>* tmp = root->right;
             delete root;
             return tmp;
         }
-        Node<Key, Value>* minimum = find_min(root->right);
-        root->value = minimum->value;
-        root->right = delete_node(root->right, minimum->value);
+        Node<Key>* minimum = _find_min(root->right);
+        root->key = minimum->key;
+        root->right = _delete_node(root->right, minimum->key);
     }
     root->update_height();
     if (root->get_balance() > 1 && root->left->get_balance() >= 0) {
@@ -146,4 +165,10 @@ Node<Key, Value>* delete_node(Node<Key, Value>* root, Key key) {
         return left_rotate(root);
     }
     return root;
+}
+
+
+template<class Key>
+void AVL_tree<Key>::delete_node(Key key) {
+    _root = _delete_node(_root, key);
 }

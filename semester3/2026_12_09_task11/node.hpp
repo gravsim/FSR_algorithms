@@ -2,17 +2,17 @@
 #include <iostream>
 
 
-template <class Key, class Value>
-class Node {
-private:
-protected:
+template <class Key>
+struct Node {
     Key key;
-    Value value;
     Node* left;
     Node* right;
     int height;
-public:
-    Node(Value value);
+    explicit Node(Key key);
     int get_balance();
     void update_height();
+    void print();
 };
+
+template <class Key>
+std::ostream& operator<<(std::ostream& out, const Node<Key>& node);

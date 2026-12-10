@@ -11,21 +11,28 @@ Value max(Value a, Value b) {
 }
 
 
-template <class Key, class Value>
-Node<Key, Value>::Node(Value value):
-    value(value),
+template <class Key>
+Node<Key>::Node(Key key):
+    key(key),
     right(nullptr),
     left(nullptr),
     height(1) {}
 
 
-template<class Key, class Value>
-int Node<Key, Value>::get_balance() {
+template<class Key>
+int Node<Key>::get_balance() {
     return left->height - right->height;
 }
 
 
-template<class Key, class Value>
-void Node<Key, Value>::update_height() {
-    height = 1 + max<Value>(left->height, right->height);
+template<class Key>
+void Node<Key>::update_height() {
+    height = 1 + max<Key>(left->height, right->height);
+}
+
+
+template<class Key>
+std::ostream& operator<<(std::ostream& out, const Node<Key>& node) {
+    out << node.key;
+    return out;
 }
