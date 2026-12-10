@@ -4,15 +4,19 @@
 
 
 template <class Key>
-class Set: private AVL_tree<Key> {
-private:
-
+class Set: AVL_tree<Key> {
 protected:
-    int size;
+    int _size;
 public:
     explicit Set();
     ~Set();
     void insert(Key key);
     void erase(Key key);
-    void print();
+    void print() const;
+    void clear();
+    int size();
+    bool empty();
 };
+
+template <class Key>
+std::ostream& operator<<(std::ostream& out, const Set<Key>& set);

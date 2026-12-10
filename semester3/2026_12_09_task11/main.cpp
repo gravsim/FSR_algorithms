@@ -10,6 +10,9 @@ int main() {
     set.insert(2);
     set.insert(3);
     set.insert(-1);
-    set.print();
+    set.insert(-1);
+    std::cout << set << "\n";
+    set.erase(3);
+    std::cout << set << "\n";
     return 0;
 }

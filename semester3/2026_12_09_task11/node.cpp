@@ -21,13 +21,29 @@ Node<Key>::Node(Key key):
 
 template<class Key>
 int Node<Key>::get_balance() {
-    return left->height - right->height;
+    int left_height = 0;
+    int right_height = 0;
+    if (left != nullptr) {
+        left_height = left->height;
+    }
+    if (left != nullptr) {
+        right_height = right->height;
+    }
+    return left_height - right_height;
 }
 
 
 template<class Key>
 void Node<Key>::update_height() {
-    height = 1 + max<Key>(left->height, right->height);
+    int left_height = 0;
+    int right_height = 0;
+    if (left != nullptr) {
+        left_height = left->height;
+    }
+    if (left != nullptr) {
+        right_height = right->height;
+    }
+    height = 1 + max<Key>(left_height, right_height);
 }
 
 
