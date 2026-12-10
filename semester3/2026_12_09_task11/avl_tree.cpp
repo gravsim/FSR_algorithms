@@ -4,30 +4,24 @@
 
 
 template <class Key>
-AVL_tree<Key>::AVL_tree() {
-    this->_root = nullptr;
-}
+AVL_tree<Key>::AVL_tree(): _root(nullptr), _size(0) {}
 
 
 template <class Key>
-void AVL_tree<Key>::_delete(Node<Key>* node) {
+void AVL_tree<Key>::_clear(Node<Key>* node) {
     if (node == nullptr) {
         return;
     }
-    _delete(node->left);
-    _delete(node->right);
+    _clear(node->left);
+    _clear(node->right);
     delete node;
 }
 
-template <class Key>
-void AVL_tree<Key>::clear() {
-    _delete(_root);
-}
 
 
 template <class Key>
 AVL_tree<Key>::~AVL_tree() {
-    clear();
+    _clear(_root);
 }
 
 
@@ -62,6 +56,7 @@ Node<Key>* AVL_tree<Key>::right_rotate(Node<Key>* a) {
 template <class Key>
 Node<Key>* AVL_tree<Key>::_insert(Node<Key>* node, Key key) {
     if (node == nullptr) {
+        _size++;
         return new Node<Key>(key);
     }
     if (key < node->key) {
@@ -84,16 +79,10 @@ Node<Key>* AVL_tree<Key>::_insert(Node<Key>* node, Key key) {
         return right_rotate(node);
     }
     if (node->get_balance() < -1 && key < node->right->key) {
-        node->right = left_rotate(node->right);
+        node->right = right_rotate(node->right);
         return left_rotate(node);
     }
     return node;
-}
-
-
-template <class Key>
-void AVL_tree<Key>::insert(Key key) {
-    _root = _insert(_root, key);
 }
 
 
@@ -120,15 +109,18 @@ Node<Key>* AVL_tree<Key>::_delete_node(Node<Key>* root, Key key) {
         root->right = _delete_node(root->right, key);
     } else {
         if (root->right == nullptr && root->left == nullptr) {
+            _size--;
             delete root;
             return nullptr;
         }
         if (root->right == nullptr) {
+            _size--;
             Node<Key>* tmp = root->left;
             delete root;
             return tmp;
         }
         if (root->left == nullptr) {
+            _size--;
             Node<Key>* tmp = root->right;
             delete root;
             return tmp;
@@ -157,26 +149,13 @@ Node<Key>* AVL_tree<Key>::_delete_node(Node<Key>* root, Key key) {
 
 
 template<class Key>
-void AVL_tree<Key>::delete_node(Key key) {
-    _root = _delete_node(_root, key);
-}
-
-
-
-template<class Key>
-void AVL_tree<Key>::_print(Node<Key>* root) const {
+void AVL_tree<Key>::_print(std::ostream& out, Node<Key>* root) const {
     if (root == nullptr) {
         return;
     }
     _print(root->left);
-    std::cout << root->key << " ";
+    out << root->key << " ";
     _print(root->right);
-}
-
-
-template<class Key>
-void AVL_tree<Key>::print() const {
-    _print(_root);
 }
 
 

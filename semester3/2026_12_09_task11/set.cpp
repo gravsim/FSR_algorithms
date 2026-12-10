@@ -3,56 +3,46 @@
 #include "set.hpp"
 
 
-template<class Key>
-Set<Key>::Set(): _size(0) {
-}
-
-
-template<class Key>
-Set<Key>::~Set() = default;
-
-
-template<class Key>
+template <class Key>
 void Set<Key>::insert(Key key) {
-    _size++;
-    AVL_tree<Key>::insert(key);
+    this->_root = this->_insert(this->_root, key);
 }
 
 
 template<class Key>
 void Set<Key>::erase(Key key) {
-    _size--;
-    AVL_tree<Key>::delete_node(key);
+    this->_root = this->_delete_node(this->_root, key);
 }
 
 
 template<class Key>
-void Set<Key>::print() const {
-    AVL_tree<Key>::print();
+void Set<Key>::print(std::ostream& out) const {
+    this->_print(out, this->_root);
 }
 
 
-template<class Key>
+template <class Key>
 void Set<Key>::clear() {
-    _size = 0;
-    AVL_tree<Key>::clear();
+    this->_root = nullptr;
+    this->_size = 0;
+    this->_clear(this->_root);
 }
 
 
 template<class Key>
 int Set<Key>::size() {
-    return _size;
+    return this->_size;
 }
 
 
 template<class Key>
 bool Set<Key>::empty() {
-    return _size == 0;
+    return this->_size == 0;
 }
 
 
 template<class Key>
 std::ostream& operator<<(std::ostream& out, const Set<Key>& set) {
-    set.print();
+    set._print(out, set->_roor);
     return out;
 }
