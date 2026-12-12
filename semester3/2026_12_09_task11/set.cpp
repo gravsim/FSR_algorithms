@@ -41,3 +41,13 @@ bool Set<Key>::empty() {
 }
 
 
+template<class Key>
+Iterator<Key> Set<Key>::begin() {
+    return Iterator<Key>(this->_root, this->_find_min(this->_root));
+}
+
+
+template<class Key>
+Iterator<Key> Set<Key>::end() {
+    return Iterator<Key>(this->_root, nullptr);
+}

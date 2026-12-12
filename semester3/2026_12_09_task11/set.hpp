@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
 #include "avl_tree.cpp"
-
+#include "iterator.cpp"
 
 template <class Key>
 class Set: AVL_tree<Key> {
@@ -16,7 +16,8 @@ public:
     void clear();
     int size();
     bool empty();
-    // friend std::ostream& operator<<(std::ostream& out, const Set<Key>& set);
+    Iterator<Key> begin();
+    Iterator<Key> end();
 };
 
 

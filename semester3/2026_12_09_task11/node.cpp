@@ -26,7 +26,7 @@ int Node<Key>::get_balance() {
     if (left != nullptr) {
         left_height = left->height;
     }
-    if (left != nullptr) {
+    if (right != nullptr) {
         right_height = right->height;
     }
     return left_height - right_height;
@@ -40,7 +40,7 @@ void Node<Key>::update_height() {
     if (left != nullptr) {
         left_height = left->height;
     }
-    if (left != nullptr) {
+    if (right != nullptr) {
         right_height = right->height;
     }
     height = 1 + max<Key>(left_height, right_height);

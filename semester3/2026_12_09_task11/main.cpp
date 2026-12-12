@@ -1,25 +1,35 @@
+#include <algorithm>
 #include <iostream>
+#include <numeric>
 #include "set.cpp"
-template class AVL_tree<int>;
-template class Set<int>;
+
+
+void print(Set<int>& set) {
+    std::cout << "Set: ";
+    std::for_each(set.begin(), set.end(), [](const int& key) {
+        std::cout << key << " ";
+    });
+    std::cout << "\n";
+}
 
 
 int main() {
     Set<int> set = Set<int>();
     std::cout << "Empty: "<< set.empty() << "\n";
-    int N = 1000;
+    int N = 101;
     for (int i = 0; i < N; i++) {
-        set.insert(i);
+        set.insert(-i);
     }
-    std::cout << "Set: " << set << "\n";
-    std::cout << "Empty: "<< set.empty() << "\n";
-    std::cout << "Size: "<< set.size() << "\n";
-
-    for (int i = 10; i < N; i++) {
-        set.erase(i);
+    print(set);
+    Iterator<int> iterator = std::find(set.begin(), set.end(), 11);
+    if (iterator == set.end()) {
+        std::cout << "False";
+    } else {
+        std::cout << "True";
     }
-    std::cout << "Set: " << set << "\n";
-    set.clear();
-    std::cout << "Set: " << set << "\n";
+    std::cout << "\n";
+    std::cout << std::accumulate(set.begin(), set.end(), 0);
+    std::cout << "\n";
+    std::cout << std::distance(++++++++set.begin(), set.end());
     return 0;
 }
