@@ -16,6 +16,12 @@ public:
     void clear();
     int size();
     bool empty();
-    friend std::ostream& operator<<(std::ostream& out, const Set& set);
+    // friend std::ostream& operator<<(std::ostream& out, const Set<Key>& set);
 };
 
+
+template <class Key>
+std::ostream& operator<<(std::ostream& out, const Set<Key>& set) {
+    set.print(out);
+    return out;
+}

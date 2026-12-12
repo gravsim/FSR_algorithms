@@ -153,14 +153,8 @@ void AVL_tree<Key>::_print(std::ostream& out, Node<Key>* root) const {
     if (root == nullptr) {
         return;
     }
-    _print(root->left);
+    _print(out, root->left);
     out << root->key << " ";
-    _print(root->right);
+    _print(out, root->right);
 }
 
-
-template<class Key>
-std::ostream& operator<<(std::ostream& out, const AVL_tree<Key>& tree) {
-    tree.print();
-    return out;
-}

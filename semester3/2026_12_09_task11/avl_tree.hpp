@@ -19,6 +19,11 @@ public:
     Node<Key>* _delete_node(Node<Key>* root, Key key);
     void _clear(Node<Key>* node);
     void _print(std::ostream& out, Node<Key>* root) const;
-    friend std::ostream& operator<<(std::ostream& out, const AVL_tree& tree);;
 };
 
+
+template<class Key>
+std::ostream& operator<<(std::ostream& out, const AVL_tree<Key>& tree) {
+    tree.print();
+    return out;
+}

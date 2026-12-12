@@ -6,18 +6,20 @@ template class Set<int>;
 
 int main() {
     Set<int> set = Set<int>();
-    std::cout << set.empty() << "\n";
+    std::cout << "Empty: "<< set.empty() << "\n";
+    int N = 1000;
+    for (int i = 0; i < N; i++) {
+        set.insert(i);
+    }
+    std::cout << "Set: " << set << "\n";
+    std::cout << "Empty: "<< set.empty() << "\n";
+    std::cout << "Size: "<< set.size() << "\n";
 
-    set.insert(1);
-    std::cout << set.empty() << "\n";
-    set.insert(2);
-    set.insert(3);
-    set.insert(-1);
-    set.insert(-1);
-    std::cout << set.size() << "\n";
+    for (int i = 10; i < N; i++) {
+        set.erase(i);
+    }
+    std::cout << "Set: " << set << "\n";
     set.clear();
-    std::cout << set << "\n";
-    set.erase(3);
-    std::cout << set << "\n";
+    std::cout << "Set: " << set << "\n";
     return 0;
 }

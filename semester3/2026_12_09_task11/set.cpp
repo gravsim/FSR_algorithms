@@ -23,9 +23,9 @@ void Set<Key>::print(std::ostream& out) const {
 
 template <class Key>
 void Set<Key>::clear() {
-    this->_root = nullptr;
     this->_size = 0;
     this->_clear(this->_root);
+    this->_root = nullptr;
 }
 
 
@@ -41,8 +41,3 @@ bool Set<Key>::empty() {
 }
 
 
-template<class Key>
-std::ostream& operator<<(std::ostream& out, const Set<Key>& set) {
-    set._print(out, set->_roor);
-    return out;
-}
